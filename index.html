@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>portfolio website</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>John Doe | Professional Male Model</title>
+<style>
+  /* Reset & base */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: #fff; color: #222;
+    scroll-behavior: smooth;
+  }
+  a {
+    color: #1e90ff;
+    text-decoration: none;
+  }
+  a:hover, a:focus {
+    text-decoration: underline;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0; left: 0; right: 0;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 40px;
+    z-index: 1000;
+  }
+  .logo {
+    font-weight: 700; font-size: 1.8rem;
+    letter-spacing: 1px;
+  }
+  nav a {
+    margin-left: 25px; font-weight: 600;
+    font-size: 1rem;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .hero img {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6);
+    animation: fadeSlider 15s infinite;
+  }
+  /* fade slider animation for multiple images */
+  @keyframes fadeSlider {
+    0% {opacity: 1;}
+    50% {opacity: 0.1;}
+    100% {opacity: 1;}
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    color: white;
+    text-align: center;
+    padding: 0 20px;
+  }
+  .hero h1 {
+    font-size: 4rem;
+    margin-bottom: 0.3rem;
+    letter-spacing: 2px;
+  }
+  .hero p {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+  .btn-primary {
+    background: #1e90ff;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 50px;
+    font-size: 1.2rem;
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(30,144,255,0.5);
+    transition: background 0.3s ease;
+  }
+  .btn-primary:hover {
+    background: #005fcb;
+  }
+
+  /* Section Styles */
+  section {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+  h2 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    letter-spacing: 1.5px;
+  }
+
+  /* About */
+  #about p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #444;
+  }
+  #about .headshots {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  #about .headshots img {
+    max-width: 250px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+  #about .headshots img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Portfolio */
+  #portfolio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+  }
+  #portfolio img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  #portfolio img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Stats */
+  #stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    font-size: 1.1rem;
+  }
+  #stats .stat {
+    background: #f7f7f7;
+    border-radius: 12px;
+    padding: 20px 30px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    text-align: center;
+    min-width: 140px;
+  }
+  #stats .stat h3 {
+    font-size: 1.8rem;
+    color: #1e90ff;
+    margin-bottom: 8px;
+  }
+  #stats .stat p {
+    color: #666;
+  }
+
+  /* Videos */
+  #videos iframe {
+    width: 100%;
+    max-width: 560px;
+    height: 315px;
+    margin: 15px auto;
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  }
+
+  /* Testimonials */
+  #testimonials {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .testimonial {
+    background: #f0f8ff;
+    padding: 20px 30px;
+    margin-bottom: 20px;
+    border-left: 6px solid #1e90ff;
+    border-radius: 8px;
+    font-style: italic;
+    color: #555;
+  }
+  .testimonial-footer {
+    margin-top: 12px;
+    text-align: right;
+    font-weight: 700;
+    color: #333;
+  }
+
+  /* Contact */
+  #contact form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  #contact label {
+    font-weight: 600;
+  }
+  #contact input, #contact textarea {
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    resize: vertical;
+  }
+  #contact button {
+    background: #1e90ff;
+    border: none;
+    padding: 15px;
+    color: white;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  #contact button:hover {
+    background: #005fcb;
+  }
+  #social-links {
+    text-align: center;
+    margin-top: 30px;
+  }
+  #social-links a {
+    margin: 0 15px;
+    font-size: 1.8rem;
+    color: #1e90ff;
+    transition: color 0.3s ease;
+  }
+  #social-links a:hover {
+    color: #005fcb;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 20px 10px;
+    background: #f7f7f7;
+    color: #666;
+    font-size: 0.9rem;
+  }
+  html {
+  scroll-behavior: smooth;
+}
+
+
+  /* Responsive */
+  @media(max-width: 600px) {
+    header {
+      padding: 10px 20px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+    }
+    #stats {
+      flex-direction: column;
+      gap: 20px;
+    }
+    #videos iframe {
+      max-width: 100%;
+      height: 200px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Sopnil</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#stats">Stats</a>
+    <a href="#videos">Videos</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" aria-label="Hero Section">
+  <img src="img/Screenshot 2025-08-10 210711.png" alt="John Doe Modeling Pose" />
+  <div class="hero-content">
+    <h1 style="color:#1e90ff;">Arafat Sopnil</h1>
+    <p style="color: black;">Professional Male Model</p>
+    <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Now</button>
+  </div>
+</section>
+
+<section id="about" aria-label="About Arafat Sopnil">
+  <h2>About Me</h2>
+  <p>
+    Sopnil is a professional male model with over 2 years of experience in fashion, editorial, and commercial campaigns.
+    Known for his versatility and dynamic presence, he has worked with top international brands and walked in prestigious runway shows.
+  </p>
+  <div class="headshots">
+    <img src="img/Screenshot 2025-08-10 210822.png" alt="Headshot 1" />
+    <img src="img/Screenshot 2025-08-10 210834.png" alt="Headshot 2" />
+    <img src="img/Screenshot 2025-08-10 210844.png" alt="Headshot 3" />
+  </div>
+</section>
+
+<section id="portfolio" aria-label="Portfolio Gallery">
+  <h2>Portfolio</h2>
+  <img src="img/Screenshot 2025-08-10 211454.png" alt="Fashion Shoot 1" />
+  <img src="img/Screenshot 2025-08-10 211703.png" alt="Runway Show" />
+  <img src="img/Screenshot 2025-08-10 211116.png" alt="Editorial Shoot" />
+  <img src="img/Screenshot 2025-08-10 211007.png" alt="Commercial Shoot" />
+</section>
+
+<section id="stats" aria-label="Model Statistics and Resume">
+  <h2>Stats & Resume</h2>
+  <div class="stat">
+    <h3>5'8"</h3>
+    <p>Height</p>
+  </div>
+
+  <div class="stat">
+    <h3>62 kg</h3>
+    <p>Weight</p>
+  </div>
+
+  <div class="stat">
+    <h3>brown</h3>
+    <p>Eye Color</p>
+  </div>
+
+  <div class="stat">
+    <h3>black</h3>
+    <p>Hair Color</p>
+  </div>
+
+  <div class="stat">
+    <h3>17</h3>
+    <p>age</p>
+  </div>
+
+  <div class="stat">
+    <h3>11</h3>
+    <p>Shoe Size</p>
+  </div>
+
+  <div class="stat" style="min-width: 220px;">
+    <h3>Elite Models</h3>
+    <p>Agency</p>
+  </div>
+
+</section>
+
+<section id="videos" aria-label="Model Videos and Reels">
+  <h2>Videos & Reels</h2>
+  <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Runway Walk Video" frameborder="0" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/oHg5SJYRHA0" title="Commercial Reel" frameborder="0" allowfullscreen></iframe>
+</section>
+
+<section id="testimonials" aria-label="Testimonials and Press">
+  <h2>Testimonials</h2>
+  <blockquote class="testimonial">
+    “sopnil is one of the most professional and versatile models I've worked with. His energy on set is unmatched.” 
+    <div class="testimonial-footer">— Josim Uddin, Photographer</div>
+  </blockquote>
+  <blockquote class="testimonial">
+    “A true talent with an incredible runway presence. Always punctual and ready to perform.” 
+    <div class="testimonial-footer">— NishAd1, Fashion Designer</div>
+  </blockquote>
+</section>
+
+<section id="contact" aria-label="Contact and Booking">
+  <h2>Contact Me</h2>
+  <form action="#" method="POST" onsubmit="alert('Thank you for your message!'); return false;">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required placeholder="Your full name" />
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required placeholder="Your email address" />
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="5" required placeholder="Write your message here"></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+  <div id="social-links" aria-label="Social Media Links">
+    <a href="https://www.facebook.com/arafat.sopnil.2024" aria-label="Facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a href="https://www.instagram.com/_sop.nil_?fbclid=IwZXh0bgNhZW0CMTAAYnJpZBExSzMyanZUc243a3ViODNXUAEe3IuiEkOy_bqkhZ2uSgHHpl1T4PpObOVOxRJBH-2xMjQ1lLwWc7lVk12z6pY_aem_G_6FqP9aJ1Vqgi6Y1Ob_yw" aria-label="Instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Arafat Sopnil. All rights reserved.
+</footer>
+
+</body>
+</html>
+
+</body>
+</html>
